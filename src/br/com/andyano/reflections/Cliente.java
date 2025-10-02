@@ -1,4 +1,4 @@
-package br.com.andyano.annotation;
+package br.com.andyano.reflections;
 
 @Tabela("tb_cliente")
 public class Cliente {

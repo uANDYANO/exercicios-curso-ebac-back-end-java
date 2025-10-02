@@ -1,4 +1,4 @@
-package br.com.andyano.annotation;
+package br.com.andyano.reflections;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;

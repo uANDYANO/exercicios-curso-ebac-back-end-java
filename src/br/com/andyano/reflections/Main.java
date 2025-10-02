@@ -1,4 +1,4 @@
-package br.com.andyano.annotation;
+package br.com.andyano.reflections;
 
 public class Main {
     public static void main(String[] args) {
