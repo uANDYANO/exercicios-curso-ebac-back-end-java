@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <title>Sistema de Chamados</title>
+</h:head>
+<h:body>
+    <h:form id="form">
+        <p:panel header="Criar / Editar Chamado">
+            <h:outputLabel for="titulo" value="Título:" />
+            <p:inputText id="titulo" value="#{chamadoController.chamado.titulo}" required="true" />
+            <h:outputLabel for="descricao" value="Descrição:" style="display:block;margin-top:8px;" />
+            <p:inputTextarea id="descricao" value="#{chamadoController.chamado.descricao}" autoResize="true" rows="6" cols="60"/>
+            <p:commandButton value="Salvar" action="#{chamadoController.salvar}" update="tbl growl" />
+        </p:panel>
+
+        <p:growl id="growl" showDetail="true" life="3000" />
+
+        <p:dataTable id="tbl" value="#{chamadoController.chamados}" var="c" paginator="true" rows="10" style="margin-top:20px;">
+            <p:column headerText="ID"><h:outputText value="#{c.id}"/></p:column>
+            <p:column headerText="Título"><h:outputText value="#{c.titulo}"/></p:column>
+            <p:column headerText="Status"><h:outputText value="#{c.status}"/></p:column>
+            <p:column headerText="Ações">
+                <p:commandButton value="Editar" actionListener="#{chamadoController.editar(c)}" update="form" process="@this" />
+                <p:commandButton value="Excluir" actionListener="#{chamadoController.deletar(c.id)}" update="tbl growl" process="@this" />
+            </p:column>
+        </p:dataTable>
+    </h:form>
+</h:body>
+</html>
